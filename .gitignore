@@ -1,0 +1,39 @@
+# ==============================
+# Backend
+# ==============================
+
+# Dependencies
+backend/node_modules/
+
+# Environment variables (SECRETS - never push!)
+backend/.env
+backend/.env.*
+
+# TypeScript build cache
+backend/*.tsbuildinfo
+backend/dist/
+backend/build/
+
+# Logs
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Frontend (Next.js)
+# ==============================
+# Note: frontend/ has its own .gitignore that handles most things.
+# These are here as a safety net at the root level.
+
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env
+frontend/.env.*
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
