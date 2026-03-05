@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "KhiEats — AI-Powered Food Discovery for Karachi",
+  description:
+    "Discover the best restaurants, street food, and hidden gems in Karachi, Pakistan. AI-powered food discovery at your fingertips.",
+  keywords: [
+    "Karachi food",
+    "restaurants Karachi",
+    "street food",
+    "biryani",
+    "BBQ",
+    "food discovery",
+    "Pakistan",
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
