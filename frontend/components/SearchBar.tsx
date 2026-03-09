@@ -57,15 +57,15 @@ export default function SearchBar({ query, onSearch, isSearching }: SearchBarPro
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-2xl mx-auto">
       <div className="relative group">
-        <div className="absolute -inset-1 bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 rounded-2xl opacity-30 group-hover:opacity-50 blur-sm transition-opacity duration-300" />
-        <div className="relative flex items-center bg-white rounded-2xl shadow-lg border border-amber-100 overflow-hidden">
+        <div className="absolute -inset-1 bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 rounded-2xl opacity-40 group-hover:opacity-70 blur-md transition-opacity duration-500" />
+        <div className="relative flex items-center bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden">
           <div className="flex items-center justify-center pl-5 pr-2">
             {isSearching ? (
               <div className="animate-spin">
-                <Sparkles className="w-5 h-5 text-amber-500" />
+                <Sparkles className="w-6 h-6 text-amber-500" />
               </div>
             ) : (
-              <Search className="w-5 h-5 text-amber-500" />
+              <Search className="w-6 h-6 text-amber-500" />
             )}
           </div>
           <input
@@ -73,20 +73,20 @@ export default function SearchBar({ query, onSearch, isSearching }: SearchBarPro
             value={query}
             onChange={(e) => onSearch(e.target.value)}
             placeholder={displayedPlaceholder}
-            className="flex-1 py-4 px-2 text-gray-800 placeholder-gray-400 bg-transparent outline-none text-lg"
+            className="flex-1 py-5 px-2 text-gray-800 placeholder-gray-400 bg-transparent outline-none text-xl font-bold tracking-tight"
           />
           {query && (
             <button
               type="button"
               onClick={() => onSearch("")}
-              className="p-2 mr-2 rounded-full hover:bg-gray-100 transition-colors"
+              className="p-2 mr-2 rounded-full hover:bg-red-50 hover:text-red-500 text-gray-400 transition-colors"
             >
-              <X className="w-4 h-4 text-gray-400" />
+              <X className="w-5 h-5" />
             </button>
           )}
           <button
             type="submit"
-            className="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white px-6 py-4 font-medium transition-all duration-200"
+            className="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white px-8 py-5 font-black uppercase tracking-wider text-sm transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]"
           >
             <Sparkles className="w-4 h-4" />
             <span className="hidden sm:inline">Discover</span>
@@ -94,9 +94,9 @@ export default function SearchBar({ query, onSearch, isSearching }: SearchBarPro
         </div>
       </div>
       {isSearching && (
-        <div className="mt-3 text-center">
-          <span className="inline-flex items-center gap-2 text-sm text-amber-600 animate-pulse">
-            <Sparkles className="w-3 h-3" />
+        <div className="mt-4 text-center">
+          <span className="inline-flex items-center gap-2 text-sm font-bold text-amber-600 animate-pulse drop-shadow-sm bg-amber-50 px-4 py-1.5 rounded-full border border-amber-100">
+            <Sparkles className="w-4 h-4" />
             AI is finding the best spots for you...
           </span>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import HeroSection from "./HeroSection";
 import CategoryChips from "./CategoryChips";
@@ -48,7 +49,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-white">
       <HeroSection query={query} onSearch={handleSearch} isSearching={isSearching} />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
@@ -73,10 +74,10 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-20 text-center">
-              <div className="w-16 h-16 rounded-full bg-amber-50 flex items-center justify-center mb-4">
-                <Utensils className="w-8 h-8 text-amber-400" />
+              <div className="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center mb-4 shadow-inner shadow-amber-200">
+                <Utensils className="w-8 h-8 text-amber-500" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-800 mb-2">No spots found</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">No spots found</h3>
               <p className="text-gray-500 text-sm max-w-md">
                 Try adjusting your search or filters to discover more food spots in Karachi.
               </p>
@@ -89,16 +90,28 @@ export default function HomePage() {
         )}
       </div>
 
-      <footer className="bg-white border-t border-gray-100 py-8 mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="text-2xl">🍽️</span>
-            <span className="font-bold text-gray-800">KhiEats</span>
+      <footer className="bg-gradient-to-b from-white to-orange-50/50 border-t border-amber-100 py-12 mt-12 relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 opacity-20" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <div className="relative w-10 h-10 rounded-full overflow-hidden shadow-lg shadow-amber-500/20">
+              <Image 
+                src="/logo.png" 
+                alt="khiEats Logo" 
+                fill 
+                className="object-cover"
+              />
+            </div>
+            <span className="font-extrabold text-2xl text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600 tracking-tight">
+              khiEats
+            </span>
           </div>
-          <p className="text-sm text-gray-500">
-            AI-powered food discovery for Karachi, Pakistan
+          <p className="text-sm text-gray-600 mb-6 max-w-sm mx-auto font-medium">
+            AI-powered food discovery for Karachi, Pakistan.
+            Finding your next favorite meal has never been easier.
           </p>
-          <p className="text-xs text-gray-400 mt-2">
+          <div className="w-24 h-px bg-amber-200 mx-auto mb-6" />
+          <p className="text-xs text-amber-900/60 font-bold tracking-wide uppercase">
             © {new Date().getFullYear()} KhiEats. Made with ❤️ in Karachi.
           </p>
         </div>
